@@ -1,0 +1,231 @@
+```html
+<!doctype html>
+<!--
+  Mapa das fotos (troque os arquivos mantendo estes nomes):
+  Tela 1 — capa: foto1.jpg
+  Tela 2 — Você é incrível: foto2.jpg
+  Tela 3 — Mesmo quando você me tira do sério: foto3.jpg
+  Tela 4 — Pode contar comigo: foto4.jpg
+  Tela 5 — Nossa amizade em flores: foto5.jpg, foto6.jpg
+  Tela 6 — final: foto7.jpg, foto8.jpg, foto9.jpg, foto10.jpg
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fbf0ec">
+  <meta name="description" content="Um aniversário cheio de carinho para a Amanda, feito pelo Raian.">
+  <title>Para Amanda, com carinho</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="petal-layer" aria-hidden="true"></div>
+
+  <header class="topbar" aria-label="Controles da apresentação">
+    <div class="progress" role="group" aria-label="Progresso: etapa 1 de 6">
+      <span class="progress-dot is-current" aria-hidden="true"></span>
+      <span class="progress-dot" aria-hidden="true"></span>
+      <span class="progress-dot" aria-hidden="true"></span>
+      <span class="progress-dot" aria-hidden="true"></span>
+      <span class="progress-dot" aria-hidden="true"></span>
+      <span class="progress-dot" aria-hidden="true"></span>
+    </div>
+
+    <div class="audio-controls">
+      <button class="sound-button" type="button" aria-label="Iniciar música" title="Iniciar música">
+        <svg class="sound-icon sound-icon--play" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 10v4h4l5 4V6l-5 4H4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="m17 9 4 6m0-6-4 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <svg class="sound-icon sound-icon--mute" viewBox="0 0 24 24" aria-hidden="true" hidden>
+          <path d="M4 10v4h4l5 4V6l-5 4H4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M17 9a5 5 0 0 1 0 6m2-8a8 8 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <button class="volume-button" type="button" aria-label="Abrir controle de volume" aria-expanded="false" aria-controls="volume-panel" title="Volume">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 10v4h4l5 4V6l-5 4H4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M16 9h4m-4 3h4m-4 3h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <div class="volume-panel" id="volume-panel" hidden>
+        <label for="volume-slider">Volume</label>
+        <input id="volume-slider" type="range" min="0" max="1" step="0.01" value="0.5">
+        <output id="volume-value" for="volume-slider">50%</output>
+      </div>
+    </div>
+  </header>
+
+  <aside class="music-ended-prompt" id="music-ended-prompt" aria-live="polite" hidden>
+    <span>A música terminou.</span>
+    <button type="button" id="replay-music">Ouvir de novo</button>
+  </aside>
+
+  <main class="presentation" id="presentation" aria-label="Homenagem de aniversário para Amanda">
+    <!-- Troque os textos diretamente nos títulos e parágrafos de cada etapa. -->
+
+    <section class="screen is-active" data-screen="0" aria-labelledby="title-0" aria-hidden="false">
+      <article class="scene-card scene-card--cover">
+        <div class="copy-block">
+          <p class="eyebrow">Um dia todinho seu</p>
+          <h1 id="title-0" tabindex="-1">Feliz aniversário,<br><span>Amanda!</span></h1>
+          <p class="message">Hoje eu preparei um cantinho só para você. Vem comigo?</p>
+          <button class="next-button" type="button" data-next>Toque para começar <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="photo-gallery gallery--single" aria-label="Uma foto nossa">
+          <figure class="photo-card">
+            <img src="assets/fotos/foto1.jpg" alt="Um momento feliz de Raian e Amanda juntos" loading="lazy">
+            <span class="photo-placeholder" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><ellipse cx="24" cy="13" rx="6" ry="10"/><ellipse cx="35" cy="24" rx="10" ry="6"/><ellipse cx="24" cy="35" rx="6" ry="10"/><ellipse cx="13" cy="24" rx="10" ry="6"/><circle cx="24" cy="24" r="4"/></svg>
+            </span>
+          </figure>
+        </div>
+      </article>
+    </section>
+
+    <section class="screen" data-screen="1" aria-labelledby="title-1" aria-hidden="true">
+      <article class="scene-card">
+        <div class="copy-block">
+          <p class="eyebrow">Uma verdade que merece ser dita</p>
+          <h2 id="title-1" tabindex="-1">Você é incrível</h2>
+          <p class="message">Você tem um jeito só seu de deixar qualquer momento mais leve. Conviver com você é colecionar risadas, histórias e lembranças que eu guardo com carinho. Ter você por perto faz bem demais.</p>
+          <button class="next-button" type="button" data-next>Continuar <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="photo-gallery gallery--single" aria-label="Uma foto nossa">
+          <figure class="photo-card">
+            <img src="assets/fotos/foto2.jpg" alt="Raian e Amanda aproveitando um momento juntos" loading="lazy">
+            <span class="photo-placeholder" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><ellipse cx="24" cy="13" rx="6" ry="10"/><ellipse cx="35" cy="24" rx="10" ry="6"/><ellipse cx="24" cy="35" rx="6" ry="10"/><ellipse cx="13" cy="24" rx="10" ry="6"/><circle cx="24" cy="24" r="4"/></svg>
+            </span>
+          </figure>
+        </div>
+      </article>
+    </section>
+
+    <section class="screen" data-screen="2" aria-labelledby="title-2" aria-hidden="true">
+      <article class="scene-card">
+        <div class="copy-block">
+          <p class="eyebrow">Com amor e uma risadinha</p>
+          <h2 id="title-2">Mesmo quando você me tira do sério</h2>
+          <p class="message">Você se atrasa, treina só perna e costas e sempre arruma um jeito de ir à praia. Aí coloca sertanejo antigo dos anos 2010 e me tira do sério mais um pouquinho. Mesmo assim, eu escolheria sua companhia mil vezes — até esperando você chegar.</p>
+          <button class="next-button" type="button" data-next>Continuar <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="photo-gallery gallery--single" aria-label="Uma foto nossa">
+          <figure class="photo-card">
+            <img src="assets/fotos/foto3.jpg" alt="Uma lembrança divertida com Amanda" loading="lazy">
+            <span class="photo-placeholder" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><ellipse cx="24" cy="13" rx="6" ry="10"/><ellipse cx="35" cy="24" rx="10" ry="6"/><ellipse cx="24" cy="35" rx="6" ry="10"/><ellipse cx="13" cy="24" rx="10" ry="6"/><circle cx="24" cy="24" r="4"/></svg>
+            </span>
+          </figure>
+        </div>
+      </article>
+    </section>
+
+    <section class="screen" data-screen="3" aria-labelledby="title-3" aria-hidden="true">
+      <article class="scene-card">
+        <div class="copy-block">
+          <p class="eyebrow">Tem coisas que não mudam</p>
+          <h2 id="title-3" tabindex="-1">Pode contar comigo</h2>
+          <p class="message">Você pode contar comigo em qualquer fase e em qualquer cenário. Eu vou estar aqui para te apoiar, te ouvir e ficar do seu lado quando o caminho apertar. E, se precisar, vou te proteger também — sempre.</p>
+          <button class="next-button" type="button" data-next>Continuar <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="photo-gallery gallery--single" aria-label="Uma foto nossa">
+          <figure class="photo-card">
+            <img src="assets/fotos/foto4.jpg" alt="Um momento de carinho entre Raian e Amanda" loading="lazy">
+            <span class="photo-placeholder" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><ellipse cx="24" cy="13" rx="6" ry="10"/><ellipse cx="35" cy="24" rx="10" ry="6"/><ellipse cx="24" cy="35" rx="6" ry="10"/><ellipse cx="13" cy="24" rx="10" ry="6"/><circle cx="24" cy="24" r="4"/></svg>
+            </span>
+          </figure>
+        </div>
+      </article>
+    </section>
+
+    <section class="screen" data-screen="4" aria-labelledby="title-4" aria-hidden="true">
+      <article class="scene-card scene-card--flowers">
+        <div class="copy-block">
+          <p class="eyebrow">Um jardim de lembranças</p>
+          <h2 id="title-4" tabindex="-1">Nossa amizade em flores</h2>
+          <p class="message">Nossa amizade cresce como flor cuidada um dia de cada vez. Com você, eu sei que nunca preciso enfrentar tudo sem apoio.</p>
+          <button class="next-button" type="button" data-next>Continuar <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="photo-gallery gallery--pair" aria-label="Duas fotos nossas">
+          <figure class="photo-card">
+            <img src="assets/fotos/foto5.jpg" alt="Uma lembrança florida com Amanda" loading="lazy">
+            <span class="photo-placeholder" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><ellipse cx="24" cy="13" rx="6" ry="10"/><ellipse cx="35" cy="24" rx="10" ry="6"/><ellipse cx="24" cy="35" rx="6" ry="10"/><ellipse cx="13" cy="24" rx="10" ry="6"/><circle cx="24" cy="24" r="4"/></svg>
+            </span>
+          </figure>
+          <figure class="photo-card photo-card--tilt">
+            <img src="assets/fotos/foto6.jpg" alt="Um dia especial na amizade de Raian e Amanda" loading="lazy">
+            <span class="photo-placeholder" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><ellipse cx="24" cy="13" rx="6" ry="10"/><ellipse cx="35" cy="24" rx="10" ry="6"/><ellipse cx="24" cy="35" rx="6" ry="10"/><ellipse cx="13" cy="24" rx="10" ry="6"/><circle cx="24" cy="24" r="4"/></svg>
+            </span>
+          </figure>
+        </div>
+      </article>
+    </section>
+
+    <section class="screen" data-screen="5" aria-labelledby="title-5" aria-hidden="true">
+      <article class="scene-card scene-card--final">
+        <div class="copy-block">
+          <p class="eyebrow">Com todo o meu carinho</p>
+          <h2 id="title-5" tabindex="-1">Feliz aniversário,<br><span>Amandinha!</span></h2>
+          <p class="message">Que seu novo ano tenha mar, música boa e muitos motivos para sorrir. Obrigado por ser você e por fazer parte da minha vida. Gosto muito de você, Mandinha.</p>
+          <button class="next-button next-button--quiet" type="button" data-restart>Ver de novo <span aria-hidden="true">↺</span></button>
+        </div>
+        <div class="photo-gallery gallery--four" aria-label="Quatro fotos nossas">
+          <figure class="photo-card">
+            <img src="assets/fotos/foto7.jpg" alt="Uma lembrança de aniversário com Amanda" loading="lazy">
+            <span class="photo-placeholder" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><ellipse cx="24" cy="13" rx="6" ry="10"/><ellipse cx="35" cy="24" rx="10" ry="6"/><ellipse cx="24" cy="35" rx="6" ry="10"/><ellipse cx="13" cy="24" rx="10" ry="6"/><circle cx="24" cy="24" r="4"/></svg>
+            </span>
+          </figure>
+          <figure class="photo-card">
+            <img src="assets/fotos/foto8.jpg" alt="Raian e Amanda celebrando a amizade" loading="lazy">
+            <span class="photo-placeholder" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><ellipse cx="24" cy="13" rx="6" ry="10"/><ellipse cx="35" cy="24" rx="10" ry="6"/><ellipse cx="24" cy="35" rx="6" ry="10"/><ellipse cx="13" cy="24" rx="10" ry="6"/><circle cx="24" cy="24" r="4"/></svg>
+            </span>
+          </figure>
+          <figure class="photo-card">
+            <img src="assets/fotos/foto9.jpg" alt="Uma lembrança querida de Raian e Amanda" loading="lazy">
+            <span class="photo-placeholder" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><ellipse cx="24" cy="13" rx="6" ry="10"/><ellipse cx="35" cy="24" rx="10" ry="6"/><ellipse cx="24" cy="35" rx="6" ry="10"/><ellipse cx="13" cy="24" rx="10" ry="6"/><circle cx="24" cy="24" r="4"/></svg>
+            </span>
+          </figure>
+          <figure class="photo-card">
+            <img src="assets/fotos/foto10.jpg" alt="Mais uma memória da amizade de Raian e Amanda" loading="lazy">
+            <span class="photo-placeholder" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><ellipse cx="24" cy="13" rx="6" ry="10"/><ellipse cx="35" cy="24" rx="10" ry="6"/><ellipse cx="24" cy="35" rx="6" ry="10"/><ellipse cx="13" cy="24" rx="10" ry="6"/><circle cx="24" cy="24" r="4"/></svg>
+            </span>
+          </figure>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <svg class="corner-bloom" viewBox="0 0 180 180" aria-hidden="true">
+    <path d="M8 172C42 138 63 110 79 72M40 145c-15-25-17-44-10-60 21 8 31 24 29 46m20-55c-2-25 6-43 23-53 14 18 15 37 3 57" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    <g fill="#d98b94" stroke="#fffaf6" stroke-width="2">
+      <ellipse cx="111" cy="33" rx="9" ry="16"/>
+      <ellipse cx="127" cy="49" rx="9" ry="16" transform="rotate(90 127 49)"/>
+      <ellipse cx="111" cy="65" rx="9" ry="16"/>
+      <ellipse cx="95" cy="49" rx="9" ry="16" transform="rotate(90 95 49)"/>
+      <circle cx="111" cy="49" r="6" fill="#b17a45"/>
+    </g>
+    <g fill="#a88a82">
+      <path d="M44 108c-2-17 9-27 29-30 1 18-9 28-29 30Z"/>
+      <path d="M75 81c-1-17 9-27 29-30 1 18-9 28-29 30Z"/>
+    </g>
+  </svg>
+
+  <!-- TODO: coloque o arquivo que você fornecer em assets/musica/count-on-me.mp3. -->
+  <audio id="birthday-song" src="assets/musica/count-on-me.mp3" preload="none"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
+```
